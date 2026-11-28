@@ -36,7 +36,7 @@ The public build is static. Supabase handles authentication and enforces ownersh
 
 ## Database and owner setup
 
-See [accounts and database](docs/accounts-and-database.md) for schema, saving behaviour, limitations, tested access controls, email configuration and the steps before a school pilot. The schema has already been applied to the owner’s looma-dev project. Do not run it blindly over an existing database.
+See the accounts-and-database guide inside [the downloadable source](Looma-source.zip) for schema, saving behaviour, limitations, tested access controls, email configuration and the steps before a school pilot. The schema has already been applied to the owner’s looma-dev project. Do not run it blindly over an existing database.
 
 Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are used. These are browser-safe settings, protected by owner-only RLS. Never add a service-role key or an OpenAI key to public variables.
 
