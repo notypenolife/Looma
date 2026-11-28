@@ -1,38 +1,51 @@
 # Looma
 
-A personalised boarding-school companion with original animated Loomas, a calm student assistant and practical staff tools.
+A personalised boarding-school companion with original animated Loomas, homework, missions, reward chests and fictional staff tools.
 
-## [Open the live demo →](https://notypenolife.github.io/Looma/)
+**[Open Looma](https://notypenolife.github.io/Looma/) · [Sign in & save](https://notypenolife.github.io/Looma/account/)**
 
-The demo runs on GitHub Pages. You can open it from any device without keeping a laptop or localhost server running.
+## Real accounts, a small database
 
-### Explore
+Supabase Auth and PostgreSQL now save each account’s companion, approved memories, homework, missions, chests, inventory, preferences and fictional staff simulation across devices. Signed-out visitors can still explore the original browser-only demo. New accounts start fresh rather than importing a shared browser’s demo data.
 
-- **Student life:** daily schedules, uniform and notices, simulated chat, homework and personal goals.
-- **Companions:** original SVG characters, individual first-person messages, articulated jumping, eating, reading and sleeping, colours and fitted accessories.
-- **Rewards:** Dewdrops, streaks, shop collections, eight earned-chest tiers, five-tap upgrades and rewards that jump out of the chest.
-- **Staff tools:** room inspections, follow-up notes, duties, assignment receipts, reward missions and fictional detention administration.
-- **Settings:** reset the demo account and choose a starter again.
+All school names and records remain fictional. No bedroom photos, file contents or conversations are uploaded. The staff switch opens **your own simulation**; it does not grant real staff privileges. The reward economy is simulated, with no real money or authoritative school awards. Live AI remains disabled.
 
-### Demo boundaries
+## Companions and rewards
 
-All names and school records are fictional. Progress stays in each visitor’s browser and does not sync across devices. Nothing is sent to teachers, no real money is used, and live AI, authentication and databases are not enabled. The role switcher is demonstration navigation, not real staff access.
+Original SVG companions have individual first-person voices, expressions and articulated actions. Earned chests use five taps and the original published odds. Upgrades now have a stronger anticipation beat, expanding rarity rings, a tier-change banner, flying fragments and a prize that leaps from the chest. Void and diamond have their own effects. Replay only replays the reveal; it never grants another reward. Reduced-motion preferences are respected.
 
-### Source and publishing
-
-[Looma-source.zip](Looma-source.zip) contains the complete portable application source, configuration, 39 domain tests and the verified static build in `out/`. Download and extract it to work on the code.
-
-Built with Next.js App Router, React, TypeScript, Tailwind CSS, Radix Dialog, Lucide and original SVG/CSS artwork.
+## Run locally
 
 ```sh
 npm ci
+cp .env.example .env.local
+# Add your Supabase URL and browser-safe publishable key to .env.local.
 npm run dev
 ```
 
-Open `http://localhost:3000/Looma/`. Run `npm test`, `npm run typecheck` and `npm run build` for checks. The build exports the site to `out/`, with `/Looma` as the GitHub Pages base path.
+Open http://localhost:3000/Looma/. The portable repository uses `/Looma` as its GitHub Pages base path. For a root-domain deployment, change `basePath` in `next.config.ts`.
 
-The repository’s Pages workflow uses a read-only checkout to publish the reviewed static build from the archive. It cannot push source changes or alter the repository. Updating the reviewed archive or running the workflow manually republishes the demo.
+```sh
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
 
-Before handling real student data, add authenticated school memberships, database access policies, server-authorised rewards and audited staff permissions. Live AI requires server-side validation, rate limiting, cost controls and school-approved safeguards. Never put secret keys in browser code.
+The public build is static. Supabase handles authentication and enforces ownership in the database; GitHub Pages never handles secret keys. Real server-side AI and authoritative school workflows will require a server-capable deployment in a later stage.
 
-Original Looma characters and branding remain all rights reserved unless the owner adds a license.
+## Database and owner setup
+
+See [accounts and database](docs/accounts-and-database.md) for schema, saving behaviour, limitations, tested access controls, email configuration and the steps before a school pilot. The schema has already been applied to the owner’s looma-dev project. Do not run it blindly over an existing database.
+
+Only `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are used. These are browser-safe settings, protected by owner-only RLS. Never add a service-role key or an OpenAI key to public variables.
+
+Configure Supabase’s Site URL and allowed redirects for the published account page. Keep email confirmation enabled. The built-in mail service has restrictions; the owner must configure a verified sender before inviting general testers. Production school memberships, shared records, staff permissions, retention and server-controlled rewards are a future stage.
+
+## Source and publishing
+
+`Looma-source.zip` contains the complete portable application source and reviewed static `out/` build. The existing read-only-checkout Pages workflow publishes that build. It cannot push changes to this repository. Replace the reviewed archive to publish an update; editing source alone does not rebuild the deployment.
+
+43 domain tests pass. Live Supabase Auth and REST tests verified real sign-in, save, fresh-session retrieval, owner isolation and stale-save rejection with a disposable fictional fixture. Database security and performance advisors returned no findings when checked. This is not a production security certification.
+
+Original characters and branding remain all rights reserved unless the owner adds a license.
