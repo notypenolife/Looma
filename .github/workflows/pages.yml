@@ -21,6 +21,15 @@ jobs:
       - uses: actions/checkout@v6
       - name: Extract reviewed static build
         run: unzip -q Looma-source.zip -d looma
+      - name: Keep older Looma bookmarks working
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          destination = 'https://looma-boarding-community.c-yang81890.chatgpt.site'
+          html = '''<!doctype html><html lang="en-NZ"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Looma has a new home</title><script>const path=location.pathname.replace(/^\\/Looma(?=\\/|$)/,"");location.replace("DESTINATION"+path+location.search+location.hash);</script><body><p>Looma has a new home.</p><a href="DESTINATION">Open the current Looma website</a></body></html>'''.replace('DESTINATION', destination)
+          for page in Path('looma/out').rglob('*.html'):
+              page.write_text(html)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
